@@ -1,0 +1,17 @@
+package com.ms.user.repositories;
+
+import com.ms.user.models.UserModel;
+import jakarta.transaction.Transactional;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+import java.util.UUID;
+
+public interface UserRepository extends JpaRepository<UserModel, UUID> {
+
+    Optional<UserModel> findByEmail(String email);
+
+    @Transactional
+    void deleteByEmail(String email);
+
+}
